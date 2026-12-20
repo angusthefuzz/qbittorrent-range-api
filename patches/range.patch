@@ -1,0 +1,38 @@
+--- a/src/base/bittorrent/sessionimpl.cpp
++++ b/src/base/bittorrent/sessionimpl.cpp
+@@ -122,6 +122,7 @@
+ 
+ using namespace std::chrono_literals;
+ using namespace BitTorrent;
++#include "range_reader.inc"
+ 
+ const Path CATEGORIES_FILE_NAME {u"categories.json"_s};
+ const Path ADDITIONAL_TRACKERS_FROM_URL_FILE_NAME {u"additional_trackers_from_url.txt"_s};
+@@ -764,6 +765,8 @@
+ 
+ SessionImpl::~SessionImpl()
+ {
++    delete rangeReader;
++    rangeReader = nullptr;
+     m_nativeSession->pause();
+ 
+     const auto timeout = (m_shutdownTimeout >= 0) ? (static_cast<qint64>(m_shutdownTimeout) * 1000) : -1;
+@@ -1871,6 +1874,8 @@
+     LogMsg(tr("Anonymous mode: %1").arg(isAnonymousModeEnabled() ? tr("ON") : tr("OFF")), Log::INFO);
+     LogMsg(tr("Encryption support: %1").arg((encryption() == 0) ? tr("ON") : ((encryption() == 1) ? tr("FORCED") : tr("OFF"))), Log::INFO);
+ 
++    if (qgetenv("QBT_RANGE_API") == "1")
++        rangeReader = new RangeReader(m_nativeSession);
+     m_nativeSession->set_alert_notify([this]()
+     {
+         QMetaObject::invokeMethod(this, &SessionImpl::readAlerts, Qt::QueuedConnection);
+@@ -6189,6 +6194,9 @@
+         case lt::tracker_warning_alert::alert_type:
+             handleTrackerAlert(static_cast<const lt::tracker_alert *>(alert));
+             break;
++        case lt::read_piece_alert::alert_type:
++            if (rangeReader) rangeReader->piece(static_cast<const lt::read_piece_alert *>(alert));
++            break;
+         case lt::add_torrent_alert::alert_type:
+             handleAddTorrentAlert(static_cast<const lt::add_torrent_alert *>(alert));
+             break;
