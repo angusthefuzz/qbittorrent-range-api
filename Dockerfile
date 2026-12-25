@@ -1,7 +1,7 @@
 FROM alpine:3.24 AS build
 RUN apk add --no-cache build-base cmake ninja qt6-qtbase-dev qt6-qttools-dev qt6-qtbase-private-dev boost-dev libtorrent-rasterbar-dev openssl-dev zlib-dev pkgconf git python3
 WORKDIR /src
-RUN git init && git fetch --depth=1 https://github.com/qbittorrent/qBittorrent.git f3cfbccd42dc07e7aa174b525f6d6dfd2d0595a0 && git checkout --detach FETCH_HEAD && test "$(git rev-parse HEAD)" = f3cfbccd42dc07e7aa174b525f6d6dfd2d0595a0
+RUN git init && git fetch --depth=1 https://github.com/qbittorrent/qBittorrent.git 63f379494f2a95a49a977b235e5f48f06e883877 && git checkout --detach FETCH_HEAD && test "$(git rev-parse HEAD)" = 63f379494f2a95a49a977b235e5f48f06e883877
 COPY patches/range.patch /range.patch
 RUN git apply --check /range.patch && git apply /range.patch
 COPY src/range_reader.inc src/base/bittorrent/

@@ -1,6 +1,6 @@
 # qBittorrent Range API
 
-Experimental native patch for **qBittorrent-nox 5.3.1** on Linux with Qt 6 and libtorrent 2. Read a byte interval from a torrent already in your session. A local client can optionally request a temporary piece selection. No HTTP endpoint, new TCP listener, or permanent upstream fork. Not an official qBittorrent product or a drop-in plugin.
+Experimental native patch for **qBittorrent-nox 5.3.2** on Linux with Qt 6 and libtorrent 2. Read a byte interval from a torrent already in your session. A local client can optionally request a temporary piece selection. No HTTP endpoint, new TCP listener, or permanent upstream fork. Not an official qBittorrent product or a drop-in plugin.
 
 ## Build and test
 
@@ -9,7 +9,7 @@ docker build -t range-reader-test .
 docker run --rm --network none range-reader-test
 ```
 
-The Dockerfile fetches the pinned upstream commit and builds from source. The test starts a disposable profile and checks slices of generated local data. The container is a development environment, not a production image. To build in an existing clean upstream checkout at `f3cfbccd42dc07e7aa174b525f6d6dfd2d0595a0`, apply `patches/range.patch` with `git apply`, copy `src/range_reader.inc` into `src/base/bittorrent/`, and rebuild using the CMake flags in the Dockerfile.
+The Dockerfile fetches the pinned upstream commit and builds from source. The test starts a disposable profile and checks slices of generated local data. The container is a development environment, not a production image. To build in an existing clean upstream checkout at `63f379494f2a95a49a977b235e5f48f06e883877`, apply `patches/range.patch` with `git apply`, copy `src/range_reader.inc` into `src/base/bittorrent/`, and rebuild using the CMake flags in the Dockerfile.
 
 ## Try it
 
